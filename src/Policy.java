@@ -33,6 +33,11 @@ public class Policy {
         this.weight = weight;
     }
     // getter methods for the program
+
+    /**
+     * grabs the policy number from the code
+     * @return the policy number
+     */
     public String getPolicyNumber() { return policyNumber; }
     public String getProviderName() { return providerName; }
     public String getFirstName() { return firstName; }
@@ -42,6 +47,10 @@ public class Policy {
     public double getHeight() { return height; }
     public double getWeight() { return weight; }
 
+    /**
+     * calculates the bmi of the policyholder
+     * @return the bmi value
+     */
     public double getBMI() {
         return (weight * 703) / (height * height);
     }
