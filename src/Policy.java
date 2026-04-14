@@ -1,73 +1,67 @@
 public class Policy {
 
-    // all of the variables declared here. used private so they can only be accessed here
+    // all variables declared here
     private String policyNumber;
     private String providerName;
-    private String firstName;
-    private String lastName;
-    private int age;
-    private String smokingStatus;
-    private double height;
-    private double weight;
+    private PolicyHolder holder;
+
+    private static int policyCount = 0; // the static policy counter
 
     public Policy() {
         this.policyNumber = "0000";
         this.providerName = "Unknown";
-        this.firstName = "John";
-        this.lastName = "Doe";
-        this.age = 0;
-        this.smokingStatus = "non-smoker";
-        this.height = 60;
-        this.weight = 150;
+        this.holder = new PolicyHolder();
+        policyCount++;
     }
+    // some parts were moved to policyholder to demonstrate class collaboration
 
     public Policy(String policyNumber, String providerName, String firstName, String lastName, int age, String smokingStatus, double height, double weight) {
 
         this.policyNumber = policyNumber;
         this.providerName = providerName;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.age = age;
-        this.smokingStatus = smokingStatus;
-        this.height = height;
-        this.weight = weight;
-    }
-    // getter methods for the program
 
-    /**
-     * grabs the policy number from the code
-     * @return the policy number
-     */
+        // creates the policy holder object
+        this.holder = new PolicyHolder(firstName, lastName, age,
+                smokingStatus, height, weight);
+        // increments to the policy count
+        policyCount++;
+    }
+
+    // getters
     public String getPolicyNumber() { return policyNumber; }
     public String getProviderName() { return providerName; }
-    public String getFirstName() { return firstName; }
-    public String getLastName() { return lastName; }
-    public int getAge() { return age; }
-    public String getSmokingStatus() { return smokingStatus; }
-    public double getHeight() { return height; }
-    public double getWeight() { return weight; }
 
-    /**
-     * calculates the bmi of the policyholder
-     * @return the bmi value
-     */
-    public double getBMI() {
-        return (weight * 703) / (height * height);
+    // returns a copy of policyholder for security
+    public PolicyHolder getPolicyHolder() {
+        return new PolicyHolder(holder);
     }
-    // total price calculator
+
+    public static int getPolicyCount() {
+        // calls for the policy count from policy holder
+        return policyCount;
+    }
+
+    // Price calculation stays here since it is part of the policy
     public double getPolicyPrice() {
         double price = 600;
-        // additional fee over 50 years old
-        if (age > 50)
+
+        if (holder.getAge() > 50)
             price += 75;
-            // additional fee if the policy holder is a smoker
-        if (smokingStatus.equalsIgnoreCase("smoker")) // equalsIgnoreCase ignores the case sensitivity
+
+        if (holder.getSmokingStatus().equalsIgnoreCase("smoker")) // this part was modified to get smoking status since it was moved to policyholder
             price += 100;
-            // the additional fee calculation
-        double bmi = getBMI();
+            // if you're a smoker, you get a fee
+        double bmi = holder.getBMI();
         if (bmi > 35)
             price += (bmi - 35) * 20;
-
+            // the additional fee calculation
         return price;
+    }
+
+    public String toString() { // the first tostring method since both policy and holder needed them
+        return "Policy Number: " + policyNumber +
+                "\nProvider Name: " + providerName +
+                "\n" + holder.toString() +
+                String.format("\nPolicy Price: $%.2f\n", getPolicyPrice()); // used .2f since money is being used
     }
 }
